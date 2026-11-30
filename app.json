@@ -1,0 +1,91 @@
+{
+  "expo": {
+    "name": "Plūdė",
+    "slug": "plude",
+    "platforms": [
+      "android",
+      "web"
+    ],
+    "version": "0.6.5",
+    "scheme": "plude",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "backgroundColor": "#0E2533"
+        }
+      ],
+      "@maplibre/maplibre-react-native",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Plūdė rodo tave žemėlapyje ir praneša apie patrulius netoliese. / Plūdė shows you on the map and warns about nearby patrols."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Nufotografuoti bilietą arba masalą. / Photograph your ticket or bait.",
+          "photosPermission": "Pasirinkti bilieto arba masalo nuotrauką. / Choose a ticket or bait photo.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#0E2533"
+        }
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-8696193622567910~8319672164",
+          "delayAppMeasurementInit": true
+        }
+      ],
+      "expo-iap",
+      "./plugins/withoutAdsInitProvider",
+      "./plugins/withReleaseSigning",
+      "./plugins/withOptionalPortrait"
+    ],
+    "android": {
+      "package": "lt.nordsupply.plude",
+      "versionCode": 17,
+      "adaptiveIcon": {
+        "backgroundColor": "#0E2533",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "CAMERA",
+        "POST_NOTIFICATIONS"
+      ],
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
+      "googleServicesFile": "./google-services.json"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "bundler": "metro"
+    }
+  },
+  "react-native-google-mobile-ads": {
+    "android_app_id": "ca-app-pub-8696193622567910~8319672164",
+    "delay_app_measurement_init": true
+  }
+}

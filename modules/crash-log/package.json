@@ -1,0 +1,7 @@
+{
+  "name": "crash-log",
+  "version": "1.0.0",
+  "description": "Keeps the last native crash (stack trace) so Plūdė can offer to send it",
+  "main": "src/index.ts",
+  "private": true
+}

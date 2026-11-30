@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "705130954924",
+    "project_id": "plude-36e9f",
+    "storage_bucket": "plude-36e9f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:705130954924:android:2b8018bb8e5ad7be8d1f09",
+        "android_client_info": {
+          "package_name": "lt.nordsupply.plude"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBkSxiLj6Iyv2J8sTTWMw6PWn6X5JAzvkY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,54 @@
+# Public build of Plūdė's Google Play bundle. No signing key here: the bundle is signed with the upload key afterwards, elsewhere.
+name: Store bundle (unsigned)
+on:
+  push:
+    branches: [build]
+permissions:
+  contents: write
+jobs:
+  aab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      EXPO_PUBLIC_PUSH: '1'
+      EXPO_PUBLIC_SUPABASE_URL: https://ggvvqkfpzzyhilqvwfdl.supabase.co
+      EXPO_PUBLIC_SUPABASE_KEY: sb_publishable_SrtBma5fhevmMbG92ZtnVg_L8b1icHa
+      EXPO_PUBLIC_ADMOB_BANNER: ca-app-pub-8696193622567910/9329501508
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Generate the Android project
+        run: npx expo prebuild --platform android --no-install
+        env:
+          CI: 1
+
+      - name: Build the signed AAB
+        working-directory: android
+        run: ./gradlew bundleRelease --build-cache -Pandroid.enableMinifyInReleaseBuilds=false
+
+      - name: Check the signature
+        run: |
+          AAB=android/app/build/outputs/bundle/release/app-release.aab
+          mkdir -p out && cp "$AAB" "out/plude-$(node -p "require('./app.json').expo.version")-$(node -p "require('./app.json').expo.android.versionCode").aab"
+
+      - name: Attach to the store-build release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view app-build >/dev/null 2>&1 || gh release create app-build --target build --prerelease --title "App build" --notes "Unsigned bundle"
+          gh release upload app-build out/*.aab --clobber
