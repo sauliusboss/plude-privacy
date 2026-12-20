@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pill Reminder — Simple &amp; Big: Privacy Policy / Privatumo politika</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 64px;
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 18px; line-height: 1.6; color: #1c2b2a; background: #f3f5f0;
+  }
+  main {
+    max-width: 760px; margin: 0 auto; background: #fff;
+    border-radius: 16px; padding: 32px 28px 40px;
+    box-shadow: 0 2px 14px rgba(12, 108, 107, .12);
+  }
+  h1 { font-size: 28px; line-height: 1.25; color: #0c6c6b; margin: 0 0 8px; }
+  h2 { font-size: 22px; color: #0c6c6b; margin: 36px 0 10px; }
+  h3 { font-size: 19px; margin: 26px 0 8px; }
+  p, li { margin: 8px 0; }
+  ul { padding-left: 24px; }
+  .meta { color: #4c5b5a; margin: 4px 0; }
+  .lang-nav { margin: 16px 0 4px; font-size: 17px; }
+  .lang-nav a { color: #0c6c6b; font-weight: 600; }
+  hr { border: 0; border-top: 2px solid #dfe8e2; margin: 44px 0 8px; }
+  .todo {
+    background: #fff3b0; border: 1px dashed #b58900; border-radius: 4px;
+    padding: 0 6px; font-weight: 700; white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pill Reminder — Simple &amp; Big</h1>
+  <p class="lang-nav"><a href="#en">Privacy Policy (English)</a> ·
+     <a href="#lt">Privatumo politika (lietuviškai)</a></p>
+  <section id="en" lang="en">
+    <h2>Privacy Policy (English)</h2>
+    <p class="meta"><strong>Effective date:</strong> 2026-12-20</p>
+    <p class="meta"><strong>Developer:</strong> UAB Nordsupply, pasiulymai@nordsupply.eu</p>
+    <p>Pill Reminder — Simple &amp; Big (&quot;the app&quot;) reminds you to take your medicines. It is not a medical device and gives no medical advice.</p>
+    <h3>What stays on your phone</h3>
+    <p>By default everything stays on your device:</p>
+    <ul>
+      <li>Medicine names, doses, schedules, profiles (for example &quot;Mum&quot; or a pet), tablet stock counts and taking history (kept for 1 year) are stored only in the app on your phone. There is no account.</li>
+      <li>Photos of medicine boxes are read on the phone itself (offline OCR, Latin-letter labels). Photos are not uploaded anywhere; the scan photo stays in the app&#x27;s cache on your phone until Android or you clear it.</li>
+      <li>The doctor PDF report is created on the phone and shared only when you choose to share it (for example by WhatsApp or e-mail).</li>
+      <li>Android backup / device-to-device transfer may copy medicines, profiles and history to your own Google account backup or new phone, if you have it turned on. Family linking identity and subscription data are excluded from backup.</li>
+    </ul>
+    <h3>Optional family alerts</h3>
+    <p>Family alerts work only if you link phones with a one-time code. If you do, the following is sent over an encrypted connection (HTTPS) to our processors <strong>Supabase</strong> (database/functions) and <strong>Google Firebase Cloud Messaging</strong> (push delivery), solely to deliver alerts to the linked family phones (the medicine-taker&#x27;s phone plus up to 5 alert-receiving phones). Family alerts need internet on both phones and can be delayed; they are not an emergency service:</p>
+    <ul>
+      <li>a random device identifier, a device secret (sent over HTTPS, stored only as a hash), a one-time invite-code hash, the phone&#x27;s push address (FCM token), app language, role (takes medicines / looks after a loved one) and a device label (manufacturer + model); joining attempts also store a hash of the source IP address to limit abuse;</li>
+      <li>alert events: type (&quot;dose not marked&quot;, evening summary, low stock), date and dose time, and a random local medicine number;</li>
+      <li><strong>only if you switch them on</strong> (all off by default): your name, the medicine name, the evening summary counts, and the low-stock tablet count;</li>
+      <li>for each paying family member: subscription status, expiry and a purchase token (sent over HTTPS, stored only as a hash), so alerts to that phone stop when its subscription ends.</li>
+    </ul>
+    <p>Your full taking history, medicine list and location are <strong>never</strong> sent. &quot;Not marked&quot; means the dose was not marked in the app; it does not prove the medicine was not taken.</p>
+    <h3>Payments</h3>
+    <p>The family-alerts subscription is sold and managed by Google Play. We never see your card details. Google processes payment data under its own privacy policy. To confirm a subscription is active, our server checks the purchase token with the Google Play Developer API and receives subscription status and expiry from Google; no medicine or alert content is sent for this check.</p>
+    <h3>What we do not do</h3>
+    <ul>
+      <li>No advertising. No analytics. No tracking. No selling of data.</li>
+      <li>No account, no e-mail or phone number is asked for.</li>
+    </ul>
+    <h3>Retention and deletion</h3>
+    <ul>
+      <li>On the phone: history is kept 1 year; deleting a medicine/profile or uninstalling the app deletes local data (subject to your own Android backup).</li>
+      <li>On the server: unlinking on the medicine-taker&#x27;s phone deletes the whole family, its devices and events from the server; unlinking on a receiving phone deletes only that phone. Alert events are also deleted automatically after 90 days, expired invite codes after 30 days, and joining-attempt IP hashes after 1 day; invite codes expire after 24 hours. Removing a linked phone stops its alerts once the removal reaches the server (internet needed). Uninstalling the app alone does not delete server data — unlink first, or contact us.</li>
+      <li>To ask about your data, contact UAB Nordsupply, pasiulymai@nordsupply.eu.</li>
+    </ul>
+    <h3>Children</h3>
+    <p>The app is intended for adults managing their own or a family member&#x27;s medicines. It is not directed at children.</p>
+    <h3>Changes</h3>
+    <p>If this policy changes, the new version will be published at this address with a new effective date before the change takes effect in the app.</p>
+  </section>
+  <hr>
+  <section id="lt" lang="lt">
+    <h2>Privatumo politika (lietuviškai)</h2>
+    <p class="meta"><strong>Įsigaliojimo data:</strong> 2026-12-20</p>
+    <p class="meta"><strong>Kūrėjas:</strong> UAB Nordsupply, pasiulymai@nordsupply.eu</p>
+    <p>„Pill Reminder — Simple &amp; Big“ (programėlė) primena išgerti vaistus. Tai nėra medicinos priemonė ir ji neteikia medicininių patarimų.</p>
+    <h3>Kas lieka telefone</h3>
+    <p>Pagal nutylėjimą viskas lieka jūsų įrenginyje:</p>
+    <ul>
+      <li>Vaistų pavadinimai, dozės, grafikai, profiliai (pvz. „Mama“ ar gyvūnas), tablečių likučiai ir vartojimo istorija (saugoma 1 metus) laikomi tik programėlėje telefone. Paskyros nėra.</li>
+      <li>Vaistų dėžučių nuotraukos nuskaitomos pačiame telefone (OCR be interneto, lotyniškos raidės). Nuotraukos niekur nekeliamos; nuskenuota nuotrauka lieka programėlės talpykloje telefone, kol ją išvalys Android arba jūs.</li>
+      <li>PDF ataskaita gydytojui sukuriama telefone ir dalijamasi tik jums pasirinkus (pvz. WhatsApp ar el. paštu).</li>
+      <li>Jei įjungta Android atsarginė kopija / perkėlimas į kitą įrenginį, vaistai, profiliai ir istorija gali būti kopijuojami į jūsų pačių Google paskyros kopiją ar naują telefoną. Šeimos susiejimo tapatybė ir prenumeratos duomenys į kopiją neįtraukiami.</li>
+    </ul>
+    <h3>Neprivalomi šeimos pranešimai</h3>
+    <p>Šeimos pranešimai veikia tik susiejus telefonus vienkartiniu kodu. Tada šifruotu ryšiu (HTTPS) mūsų duomenų tvarkytojams <strong>Supabase</strong> (duomenų bazė/funkcijos) ir <strong>Google Firebase Cloud Messaging</strong> (push pristatymas) siunčiama tik tiek, kiek reikia pranešimams susietiems šeimos telefonams (vaistus geriančiojo telefonas ir iki 5 pranešimus gaunančių telefonų) pristatyti. Šeimos pranešimams abiejuose telefonuose reikia interneto, jie gali vėluoti; tai nėra pagalbos tarnyba:</p>
+    <ul>
+      <li>atsitiktinis įrenginio identifikatorius, įrenginio paslaptis (siunčiama HTTPS, saugoma tik maiša/hash), vienkartinio kvietimo kodo maiša, telefono push adresas (FCM tokenas), programėlės kalba, rolė (geria vaistus / prižiūri artimąjį) ir įrenginio pavadinimas (gamintojas + modelis); prisijungimo bandymams taip pat saugoma šaltinio IP adreso maiša piktnaudžiavimui riboti;</li>
+      <li>pranešimų įvykiai: tipas („dozė nepažymėta“, vakaro santrauka, mažai tablečių), data ir dozės laikas bei atsitiktinis vietinis vaisto numeris;</li>
+      <li><strong>tik jums įjungus</strong> (pagal nutylėjimą viskas išjungta): jūsų vardas, vaisto pavadinimas, vakaro santraukos skaičiai ir likusių tablečių skaičius;</li>
+      <li>kiekvienam mokančiam šeimos nariui: prenumeratos būsena, galiojimo pabaiga ir pirkimo žetonas (siunčiamas HTTPS, saugomas tik maiša), kad pranešimai į tą telefoną sustotų pasibaigus jo prenumeratai.</li>
+    </ul>
+    <p>Visa vartojimo istorija, vaistų sąrašas ir vieta <strong>niekada</strong> nesiunčiami. „Nepažymėta“ reiškia, kad dozė programėlėje nebuvo pažymėta; tai neįrodo, kad vaistas neišgertas.</p>
+    <h3>Mokėjimai</h3>
+    <p>Šeimos pranešimų prenumeratą parduoda ir tvarko Google Play. Jūsų kortelės duomenų mes nematome. Google mokėjimo duomenis tvarko pagal savo privatumo politiką. Prenumeratos aktyvumui patvirtinti mūsų serveris pirkimo žetoną patikrina per Google Play Developer API ir iš Google gauna prenumeratos būseną bei galiojimo pabaigą; vaistų ar pranešimų turinys šiai patikrai nesiunčiamas.</p>
+    <h3>Ko nedarome</h3>
+    <ul>
+      <li>Jokios reklamos. Jokios analitikos. Jokio sekimo. Duomenų neparduodame.</li>
+      <li>Paskyros, el. pašto ar telefono numerio neprašome.</li>
+    </ul>
+    <h3>Saugojimas ir trynimas</h3>
+    <ul>
+      <li>Telefone: istorija saugoma 1 metus; ištrynus vaistą/profilį ar pašalinus programėlę, vietiniai duomenys ištrinami (išskyrus jūsų pačių Android kopiją).</li>
+      <li>Serveryje: atsiejus vaistus geriančiojo telefone, visa šeima, jos įrenginiai ir įvykiai iš serverio ištrinami; atsiejus gaunančiajame telefone, ištrinamas tik tas telefonas. Pranešimų įvykiai taip pat automatiškai trinami po 90 dienų, pasibaigę kvietimo kodai — po 30 dienų, prisijungimo bandymų IP maišos — po 1 dienos; kvietimo kodai galioja 24 val. Pašalinus susietą telefoną, jo pranešimai sustoja, kai pašalinimas pasiekia serverį (reikia interneto). Vien pašalinus programėlę, serverio duomenys neištrinami — pirma atsiekite arba kreipkitės į mus.</li>
+      <li>Dėl savo duomenų kreipkitės: UAB Nordsupply, pasiulymai@nordsupply.eu.</li>
+    </ul>
+    <h3>Vaikai</h3>
+    <p>Programėlė skirta suaugusiesiems, tvarkantiems savo ar šeimos nario vaistus. Ji nėra skirta vaikams.</p>
+    <h3>Pakeitimai</h3>
+    <p>Pasikeitus politikai, nauja versija bus paskelbta šiuo adresu su nauja įsigaliojimo data prieš pakeitimui įsigaliojant programėlėje.</p>
+  </section>
+</main>
+</body>
+</html>
